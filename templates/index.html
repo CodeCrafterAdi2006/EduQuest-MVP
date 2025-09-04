@@ -1,0 +1,21 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Welcome to EduQuest!</h2>
+    <p>This is the very early MVP of our gamified education platform.</p>
+    <p>What we have so far:</p>
+    <ul>
+        <li>A basic Flask web application running.</li>
+        <li>A simple User model defined in Python.</li>
+        <li>A homepage and a placeholder dashboard page.</li>
+    </ul>
+
+    <h3>Test Links (For Development)</h3>
+    <p>Try visiting these pages. They won't look pretty yet!</p>
+    <ul>
+        <li><a href="{{ url_for('dashboard', username='alice123') }}">Alice's Dashboard</a></li>
+        <li><a href="{{ url_for('dashboard', username='bob_teacher') }}">Bob's Dashboard</a></li>
+        <li><a href="/dashboard/nobody">A page that will error (404)</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,51 @@
+<!-- templates/teacher_dashboard.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Teacher Dashboard</h2>
+    <p>Welcome, {{ current_user.name }}. Here you can manage student points.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <h3>Award Points to a Student</h3>
+    <form method="POST" action="{{ url_for('award_points') }}">
+        <p>
+            <label for="student_id">Select Student:</label><br>
+            <select id="student_id" name="student_id" required>
+                <option value="">-- Choose a Student --</option>
+                {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.name }} ({{ student.username }}) - GP: {{ student.growth_points }} | AP: {{ student.achievement_points }} | RP: {{ student.reputation_points }}</option>
+                {% endfor %}
+            </select>
+        </p>
+        <p>
+            <label for="point_type">Point Type:</label><br>
+            <select id="point_type" name="point_type" required>
+                <option value="">-- Choose a Type --</option>
+                <option value="GP">Growth Points (GP)</option>
+                <option value="AP">Achievement Points (AP)</option>
+                <option value="RP">Reputation Points (RP)</option>
+            </select>
+        </p>
+        <p>
+            <label for="amount">Amount:</label><br>
+            <input type="number" id="amount" name="amount" min="1" value="10" required>
+        </p>
+        <p>
+            <label for="reason">Reason (optional but encouraged):</label><br>
+            <input type="text" id="reason" name="reason" placeholder="e.g., Great class participation!">
+        </p>
+        <p><button type="submit">Award Points</button></p>
+    </form>
+
+    <hr>
+    <p><a href="{{ url_for('dashboard') }}">Back to My Dashboard</a></p>
+{% endblock %}

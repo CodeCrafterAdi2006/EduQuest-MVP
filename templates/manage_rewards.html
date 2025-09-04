@@ -1,0 +1,60 @@
+<!-- templates/manage_rewards.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Manage Rewards</h2>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <h3>Add a New Reward</h3>
+    <form method="POST" action="{{ url_for('add_reward') }}">
+        <p>
+            <label>Reward Name:</label><br>
+            <input type="text" name="name" required>
+        </p>
+        <p>
+            <label>Description:</label><br>
+            <input type="text" name="description">
+        </p>
+        <p>
+            <label>Cost:</label><br>
+            <input type="number" name="cost" min="1" required>
+        </p>
+        <p>
+            <label>Point Type:</label><br>
+            <select name="point_type" required>
+                <option value="GP">Growth Points (GP)</option>
+                <option value="AP">Achievement Points (AP)</option>
+            </select>
+        </p>
+        <p>
+            <label>Initial Stock (leave blank for unlimited):</label><br>
+            <input type="number" name="stock" min="0" placeholder="e.g., 10">
+        </p>
+        <p><button type="submit">Add Reward</button></p>
+    </form>
+
+    <hr>
+    <h3>Existing Rewards</h3>
+    <ul>
+        {% for reward in rewards %}
+            <li>
+                <strong>{{ reward.name }}</strong> - {{ reward.cost }} {{ reward.point_type }}
+                (Stock: {% if reward.stock == -1 %}Unlimited{% else %}{{ reward.stock }}{% endif %})
+                <br><em>{{ reward.description }}</em>
+            </li>
+        {% else %}
+            <li>No rewards have been created yet.</li>
+        {% endfor %}
+    </ul>
+
+    <p><a href="{{ url_for('teacher_dashboard') }}">Back to Teacher Dashboard</a></p>
+{% endblock %}

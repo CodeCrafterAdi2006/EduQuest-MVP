@@ -1,0 +1,43 @@
+<!-- templates/marketplace.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Marketplace</h2>
+    <p>Spend your hard-earned points here!</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li>{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div class="reward-grid">
+        {% for reward in rewards %}
+            <div class="reward-card">
+                <h3>{{ reward.name }}</h3>
+                <p>{{ reward.description }}</p>
+                <p><strong>Cost:</strong> {{ reward.cost }} {{ reward.point_type }}</p>
+                <p><strong>Stock:</strong>
+                    {% if reward.stock == -1 %}Unlimited
+                    {% else %}{{ reward.stock }} left
+                    {% endif %}
+                </p>
+                <form method="POST" action="{{ url_for('buy_reward', reward_id=reward.id) }}">
+                    <button type="submit"
+                            {% if reward.stock == 0 %}disabled{% endif %}>
+                        Buy Now
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <p>No rewards available in the marketplace yet. Check back later!</p>
+        {% endfor %}
+    </div>
+
+    <br>
+    <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,32 @@
+<!-- templates/login.html -->
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Login</h2>
+    <!-- Show flashed messages (like errors) -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flashes">
+            {% for message in messages %}
+                <li style="color: red;">{{ message }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <p>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required>
+        </p>
+        <p>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required>
+        </p>
+        <p><button type="submit">Login</button></p>
+    </form>
+    <p>Demo Logins:<br>
+        Teacher: bob_teacher / teacher_password<br>
+        Student: alice123 / student_password
+    </p>
+{% endblock %}
