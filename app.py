@@ -12,14 +12,24 @@ import os
 app = Flask(__name__)
 
 # Load configuration - Use environment variables for production, else use the Config class
+# Load configuration - Use environment variables for production, else use the Config class
 if os.environ.get("SECRET_KEY"):
     # This will be used on Render
     app.config['SECRET_KEY'] = os.environ.get("SECRET_KEY")
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL').replace("postgres://", "postgresql://", 1) # Fix for Render
+
+    # Safely handle DATABASE_URL - use SQLite if not provided
+    database_url = os.environ.get('DATABASE_URL')
+    if database_url:
+        # If DATABASE_URL is provided (for PostgreSQL), use it
+        if database_url.startswith('postgres://'):
+            database_url = database_url.replace('postgres://', 'postgresql://', 1)
+        app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+    else:
+        # Fall back to SQLite if no DATABASE_URL is provided
+        app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
 else:
     # This is for local development
     app.config.from_object(Config)
-
 # ... rest of the code (db = SQLAlchemy(), etc.) ...
 
 # Initialize Flask extensions
