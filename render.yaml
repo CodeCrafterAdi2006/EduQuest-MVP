@@ -6,7 +6,7 @@ services:
     plan: free
     branch: main
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "gunicorn app:app"
+    startCommand: "python -m gunicorn app:app"
     envVars:
       - key: SECRET_KEY
         generateValue: true
